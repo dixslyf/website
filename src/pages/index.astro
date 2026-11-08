@@ -1,8 +1,8 @@
 ---
 import { RootLayout } from "@/layouts";
-import { Stack, Cluster } from "@/components/primitives";
+import { Cluster } from "@/components/primitives";
 import { WMotion } from "@/components/wrappers";
-import { AboutMe, Technologies, Gpg } from "@/components";
+import { AboutMe, Gpg } from "@/components";
 import { slideInProps } from "@/utils/animations";
 
 const titlePath = "about";
@@ -18,37 +18,29 @@ const routePath = "/";
   {description}
   {routePath}
 >
-  <Stack gap="var(--space-l)">
-    <Cluster
-      rowGap="var(--space-l)"
-      columnGap="var(--space-m)"
-    >
-      <div class="aboutMeWrapper">
-        <WMotion
-          client:load
-          style={{ display: "grid" }}
-          {...slideInProps({ direction: "left" })}
-        >
-          <AboutMe />
-        </WMotion>
-      </div>
-      <div class="gpgWrapper">
-        <WMotion
-          client:load
-          style={{ display: "grid" }}
-          {...slideInProps({ direction: "left", idx: 1 })}
-        >
-          <Gpg />
-        </WMotion>
-      </div>
-    </Cluster>
-    <WMotion
-      client:load
-      {...slideInProps({ direction: "left", idx: 2 })}
-    >
-      <Technologies client:load />
-    </WMotion>
-  </Stack>
+  <Cluster
+    rowGap="var(--space-l)"
+    columnGap="var(--space-m)"
+  >
+    <div class="aboutMeWrapper">
+      <WMotion
+        client:load
+        style={{ display: "grid" }}
+        {...slideInProps({ direction: "left" })}
+      >
+        <AboutMe />
+      </WMotion>
+    </div>
+    <div class="gpgWrapper">
+      <WMotion
+        client:load
+        style={{ display: "grid" }}
+        {...slideInProps({ direction: "left", idx: 1 })}
+      >
+        <Gpg />
+      </WMotion>
+    </div>
+  </Cluster>
 </RootLayout>
 
 <style>

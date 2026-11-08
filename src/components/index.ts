@@ -7,7 +7,6 @@ export { default as AboutMe } from "./AboutMe.vue";
 export { default as IconText } from "./IconText.vue";
 export { default as RepoCard } from "./RepoCard.vue";
 export { default as TextCaret } from "./TextCaret.vue";
-export { default as Technologies } from "./Technologies.vue";
 export { default as LanguagesBar } from "./LanguagesBar.vue";
 export { default as ContactBox } from "./ContactBox.astro";
 export { default as LoadingIndicator } from "./LoadingIndicator.astro";
