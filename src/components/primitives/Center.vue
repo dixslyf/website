@@ -1,6 +1,6 @@
 <script setup lang="ts">
   const {
-    max = "var(--content-max-width)",
+    max = "var(--measure)",
     gutters = "var(--space-s)",
     intrinsic = false,
   } = defineProps<{
