@@ -130,6 +130,9 @@
         <LanguagesBar
           :class="$style.repoLanguages"
           :languages="repo.languages"
+          :otherThreshold="10"
+          :otherMaxPercentage="20"
+          :maxNamed="5"
         />
       </Stack>
     </Stack>
