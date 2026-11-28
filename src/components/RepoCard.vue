@@ -15,19 +15,31 @@
       icon: "lucide:star",
       label: (repo.stargazers_count ?? 0).toString(),
     },
-    {
-      icon: "lucide:eye",
-      label: (repo.watchers_count ?? 0).toString(),
-    },
-    {
-      icon: "lucide:git-fork",
-      label: (repo.forks_count ?? 0).toString(),
-    },
+    // Most of my repos have no forks, so only show the count when there are some.
+    ...(repo.forks_count
+      ? [
+          {
+            icon: "lucide:git-fork",
+            label: repo.forks_count.toString(),
+          },
+        ]
+      : []),
     {
       icon: "lucide:scale",
-      label: repo.license?.name ?? "Unlicensed",
+      label: licenseLabel(repo.license),
     },
   ];
+
+  function licenseLabel(license: RepoInfo["license"]): string {
+    if (!license) {
+      return "Unlicensed";
+    }
+
+    // GitHub uses "NOASSERTION" for licenses it can't identify, so fall back to the name.
+    return license.spdx_id && license.spdx_id !== "NOASSERTION"
+      ? license.spdx_id
+      : (license.name ?? "Unknown license");
+  }
 </script>
 
 <template>
