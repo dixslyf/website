@@ -62,6 +62,8 @@ li {
   font-weight: 400;
   text-align: justify;
   hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
 }
 
 ul {
