@@ -4,6 +4,8 @@ export { default as ThemeSwitch } from "./ThemeSwitch.vue";
 export { default as Navbar } from "./Navbar.astro";
 export { default as Spinner } from "./Spinner.vue";
 export { default as AboutMe } from "./AboutMe.vue";
+export { default as Leanings } from "./Leanings.vue";
+export { default as FavouriteSoftware } from "./FavouriteSoftware.vue";
 export { default as IconText } from "./IconText.vue";
 export { default as RepoCard } from "./RepoCard.vue";
 export { default as TextCaret } from "./TextCaret.vue";

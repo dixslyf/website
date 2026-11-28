@@ -1,7 +1,8 @@
 ---
 import { RootLayout } from "@/layouts";
+import { Stack } from "@/components/primitives";
 import { WMotion } from "@/components/wrappers";
-import { AboutMe } from "@/components";
+import { AboutMe, Leanings, FavouriteSoftware } from "@/components";
 import { slideInProps } from "@/utils/animations";
 
 const titlePath = "about";
@@ -17,11 +18,27 @@ const routePath = "/";
   {description}
   {routePath}
 >
-  <WMotion
-    client:load
-    style={{ display: "grid" }}
-    {...slideInProps({ direction: "left" })}
-  >
-    <AboutMe />
-  </WMotion>
+  <Stack gap="var(--space-l)">
+    <WMotion
+      client:load
+      style={{ display: "grid" }}
+      {...slideInProps({ direction: "left" })}
+    >
+      <AboutMe />
+    </WMotion>
+    <WMotion
+      client:load
+      style={{ display: "grid" }}
+      {...slideInProps({ direction: "left", idx: 1 })}
+    >
+      <Leanings />
+    </WMotion>
+    <WMotion
+      client:load
+      style={{ display: "grid" }}
+      {...slideInProps({ direction: "left", idx: 2 })}
+    >
+      <FavouriteSoftware />
+    </WMotion>
+  </Stack>
 </RootLayout>
