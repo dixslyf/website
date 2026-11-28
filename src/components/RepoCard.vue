@@ -32,24 +32,25 @@
 
 <template>
   <Box
-    paddingInline="var(--space-m)"
-    paddingBlock="var(--space-m)"
+    paddingInline="var(--space-s)"
+    paddingBlock="var(--space-s)"
   >
     <Stack
-      gap="var(--space-m)"
+      gap="var(--space-s)"
       :class="$style.cardContent"
     >
-      <Cluster :class="$style.cardHeader">
+      <Stack gap="var(--space-xs)">
         <a
           :class="$style.repoTitle"
           :href="repo.html_url"
           target="_blank"
         >
           <IconText
+            :class="$style.repoTitleContent"
             icon="simple-icons:github"
-            iconSize="2em"
+            iconSize="1.25em"
           >
-            <span>
+            <span :class="$style.repoTitleLabel">
               <span :class="$style.repoTitleText">{{ repo.owner.login }}/{{ repo.name }}</span>
               <span :class="$style.repoTitleExternalLinkWrapper">
                 <Icon
@@ -61,31 +62,41 @@
           </IconText>
         </a>
 
-        <Cluster :class="$style.repoStatusCluster">
+        <Cluster
+          v-if="repo.owner.login !== 'dixslyf' || repo.archived"
+          :class="$style.repoStatusCluster"
+          columnGap="var(--space-xs)"
+          rowGap="var(--space-2xs)"
+        >
           <Badge
             v-if="repo.owner.login !== 'dixslyf'"
             fg="var(--repo-collaborator-fg)"
             bg="var(--repo-collaborator-bg)"
+            padding="0.25em 0.6em"
+            fontSize="var(--type--1-5)"
             >Collaborator</Badge
           >
           <Badge
             v-if="repo.archived"
             fg="var(--repo-archived-fg)"
             bg="var(--repo-archived-bg)"
+            padding="0.25em 0.6em"
+            fontSize="var(--type--1-5)"
             >Archived</Badge
           >
         </Cluster>
-      </Cluster>
+      </Stack>
 
       <p :class="$style.cardMiddle">
         <template v-if="repo.description">{{ repo.description }}</template>
         <em v-else>No description.</em>
       </p>
 
-      <Stack gap="var(--space-s)">
+      <Stack gap="var(--space-xs)">
         <Cluster
           :class="$style.repoSmallStats"
-          column-gap="var(--space-m)"
+          columnGap="var(--space-xs)"
+          rowGap="var(--space-2xs)"
         >
           <IconText
             icon="lucide:link"
@@ -104,7 +115,10 @@
             </IconText>
           </template>
         </Cluster>
-        <LanguagesBar :languages="repo.languages" />
+        <LanguagesBar
+          :class="$style.repoLanguages"
+          :languages="repo.languages"
+        />
       </Stack>
     </Stack>
   </Box>
@@ -115,13 +129,23 @@
     height: 100%;
   }
 
-  .cardHeader {
-    justify-content: space-between;
-  }
-
   .repoTitle {
     font-weight: 600;
-    font-size: var(--type-1);
+    font-size: var(--type-0);
+  }
+
+  .repoTitleContent {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .repoTitleContent > svg {
+    flex-shrink: 0;
+  }
+
+  .repoTitleLabel {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .repoTitleText {
@@ -143,9 +167,17 @@
 
   .cardMiddle {
     flex: 1;
+    overflow-wrap: anywhere;
+    font-size: var(--type--0-5);
   }
 
   .repoSmallStats {
     flex: 1;
+    color: var(--fg-dim-0);
+  }
+
+  .repoSmallStats,
+  .repoLanguages {
+    font-size: var(--type--1);
   }
 </style>

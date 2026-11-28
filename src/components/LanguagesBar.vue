@@ -36,8 +36,7 @@
 </script>
 
 <template>
-  <Stack>
-    <IconText icon="lucide:code"><span :class="$style.languagesLabel">Languages</span></IconText>
+  <Stack gap="var(--space-xs)">
     <Stack
       direction="row"
       gap="0"
@@ -58,12 +57,17 @@
         @mouseleave="hoveredLang = null"
       ></div>
     </Stack>
-    <Cluster row-gap="var(--space-xs)">
+    <Cluster
+      columnGap="var(--space-2xs)"
+      rowGap="var(--space-2xs)"
+    >
       <template
         v-for="{ language, percentage, color, icon } in langsProcessed"
         :key="language"
       >
         <Badge
+          padding="0.25em 0.6em"
+          fontSize="var(--type--1-5)"
           :class="[
             $style.langBadge,
             {
@@ -86,10 +90,6 @@
 </template>
 
 <style module>
-  .languagesLabel {
-    font-weight: 600;
-  }
-
   .bar {
     height: 0.5rem;
   }
