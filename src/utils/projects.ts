@@ -4,7 +4,6 @@ import { DateTime } from "luxon";
 
 type FilteredRepoAttributes =
   | "stargazers_count"
-  | "watchers_count"
   | "forks_count"
   | "license"
   | "html_url"
@@ -79,7 +78,6 @@ export async function fetchGitHubProjects(): Promise<{
     .filter((repo) => !repo.fork)
     .map((repo) => ({
       stargazers_count: repo.stargazers_count,
-      watchers_count: repo.watchers_count,
       forks_count: repo.forks_count,
       license: repo.license,
       html_url: repo.html_url,

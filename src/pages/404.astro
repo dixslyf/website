@@ -19,10 +19,13 @@ import { Error404 } from "@/components";
 
   <body class="dark">
     <main class="root">
-      <Center gutters="0">
+      <Center
+        max="var(--content-max-width)"
+        gutters="0"
+      >
         <Stack gap="var(--space-3xl)">
           <Error404 />
-          <Center>
+          <Center intrinsic>
             <a
               class="homeLink"
               href="/"

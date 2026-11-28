@@ -1,13 +1,13 @@
 ---
 import { RootLayout } from "@/layouts";
-import { Grid } from "@/components/primitives";
+import { Grid, Stack } from "@/components/primitives";
 import { WMotion } from "@/components/wrappers";
-import { ContactBox } from "@/components";
+import { LinkBox, Gpg } from "@/components";
 import { slideInProps } from "@/utils/animations";
 
-const gridTargetMinWidth = "13rem";
+const gridTargetMinWidth = "16rem";
 
-const contactData: Array<{
+const linkData: Array<{
   href: string | null;
   label: string;
   icon: string;
@@ -34,14 +34,14 @@ const contactData: Array<{
   },
 ];
 
-const titlePath = "contact";
-const description = "Get in touch with me via GitHub, GitLab, LinkedIn or email.";
-const routePath = "/contact";
+const titlePath = "links";
+const description = "Where to find me: GitHub, GitLab, LinkedIn, email and my GPG key.";
+const routePath = "/links";
 ---
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    const emailLink = document.getElementById("contactbox-email") as HTMLAnchorElement | null;
+    const emailLink = document.getElementById("linkbox-email") as HTMLAnchorElement | null;
     if (!emailLink) {
       // Probably on a different page.
       return;
@@ -59,23 +59,23 @@ const routePath = "/contact";
   {description}
   {routePath}
 >
-  <div class="contactRoot">
+  <Stack gap="var(--space-l)">
     <Grid
       targetMinWidth={gridTargetMinWidth}
       gap="var(--space-m)"
     >
       {
-        contactData.map(({ href, label, icon }, idx) => (
+        linkData.map(({ href, label, icon }, idx) => (
           <WMotion
             client:load
             {...slideInProps({ direction: "left", idx })}
           >
             <a
-              id={`contactbox-${label.toLowerCase()}`}
+              id={`linkbox-${label.toLowerCase()}`}
               {href}
               target="_blank"
             >
-              <ContactBox
+              <LinkBox
                 {icon}
                 {label}
               />
@@ -84,14 +84,12 @@ const routePath = "/contact";
         ))
       }
     </Grid>
-  </div>
+    <WMotion
+      client:load
+      style={{ display: "grid" }}
+      {...slideInProps({ direction: "left", idx: linkData.length })}
+    >
+      <Gpg />
+    </WMotion>
+  </Stack>
 </RootLayout>
-
-<style>
-  .contactRoot {
-    margin-top: var(--fluid-h-0-120);
-
-    /* @link https://utopia.fyi/clamp/calculator?a=500,1280,0—320 */
-    margin-inline: clamp(0rem, -12.8205rem + 41.0256vw, 20rem);
-  }
-</style>

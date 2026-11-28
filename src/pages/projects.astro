@@ -14,9 +14,7 @@ const { timestamp, repos } = await fetchGitHubProjects();
 const timestampF = DateTime.fromISO(timestamp, { zone: "UTC" }).toFormat("d MMMM yyyy 'at' TTT");
 
 const titlePath = "projects";
-const description =
-  "Explore my projects, ranging from " +
-  "command-line tools and artificial intelligence to web applications.";
+const description = "Projects I’ve built or contributed to.";
 const routePath = "/projects";
 ---
 
@@ -33,7 +31,7 @@ const routePath = "/projects";
       <span class="timestamp"><em>Last updated at: {timestampF}</em></span>
     </WMotion>
     <Grid
-      targetMinWidth="30rem"
+      targetMinWidth="20rem"
       gap="var(--space-m)"
     >
       {
@@ -61,6 +59,7 @@ const routePath = "/projects";
     display: grid;
     height: 100%;
     width: 100%;
+    min-width: 0;
   }
 
   .timestamp {

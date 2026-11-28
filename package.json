@@ -13,7 +13,6 @@
     "@astrojs/vercel": "^8.2.2",
     "@astrojs/vue": "^5.1.0",
     "@catppuccin/palette": "^1.7.1",
-    "@fontsource-variable/noto-sans-sc": "^5.2.6",
     "@fontsource-variable/sixtyfour": "^5.2.6",
     "@fontsource/iosevka": "^5.2.5",
     "@iconify-json/devicon-plain": "^1.2.30",
@@ -29,7 +28,6 @@
     "luxon": "^3.7.1",
     "motion-v": "^1.5.0",
     "nanostores": "^1.0.1",
-    "simple-icons": "^15.6.0",
     "the-new-css-reset": "^1.11.3",
     "vue": "^3.5.17"
   },

@@ -8,8 +8,8 @@ export const routes = [
     name: "projects",
   },
   {
-    path: "/contact",
-    name: "contact",
+    path: "/links",
+    name: "links",
   },
 ] as const;
 
@@ -22,11 +22,11 @@ export function sortRoutes(routeAName: string, routeBName: string): number {
     return 1;
   }
 
-  if (routeAName === "projects" && routeBName === "contact") {
+  if (routeAName === "projects" && routeBName === "links") {
     return -1;
   }
 
-  if (routeAName === "contact" && routeBName === "projects") {
+  if (routeAName === "links" && routeBName === "projects") {
     return 1;
   }
 

@@ -10,6 +10,9 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://www.dixslyf.dev",
   integrations: [vue(), sitemap()],
+  redirects: {
+    "/contact": "/links",
+  },
   adapter: vercel({
     isr: {
       expiration: 60 * 60,
