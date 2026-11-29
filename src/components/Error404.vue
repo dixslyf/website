@@ -29,7 +29,7 @@
     font-style: normal;
     font-variation-settings:
       "BLED" 0,
-      "SCAN" 5;
+      "SCAN" -10;
     text-align: center;
   }
 
@@ -47,7 +47,7 @@
   .glitch {
     text-align: center;
     transform: scaleX(var(--scale, 1));
-    text-shadow: 0 0 0.1em;
+    text-shadow: 0 0 0.05em;
   }
 
   .glitch::before,
